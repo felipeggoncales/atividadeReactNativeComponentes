@@ -1,20 +1,29 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import {Button, Text, View, StyleSheet} from "react-native";
+import {useState} from "react";
+import Titulo from "./components/Titulo";
+import MyBtn from "./components/MyBtn";
 
 export default function App() {
+  const [numero, setNumero] = useState(0);
+
+  function alertMessage() {
+    return alert("Clicou no botão!")
+  }
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
+      <View style={styles.container}>
+        <Titulo text={"DESAFIO"} />
+
+        <MyBtn title={"Clique aqui"} action={alertMessage} color={"red"} />
+      </View>
+  )
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
     justifyContent: 'center',
-  },
-});
+    alignItems: 'center',
+    gap: 20
+  }
+})
