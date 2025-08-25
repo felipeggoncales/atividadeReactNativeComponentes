@@ -1,9 +1,10 @@
 import {Button, View} from "react-native";
 
-function MyBtn(props) {
+function MyBtn({ title, action, color}) {
+
     return (
         <View>
-            <Button title={props.title} onPress={props.action} color={props.color}></Button>
+            <Button title={title} onPress={action} color={color}></Button>
         </View>
     )
 }
